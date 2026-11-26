@@ -1,0 +1,7 @@
+node_modules/
+build/
+dist/
+_to_delete/
+*.lunaaddon
+.DS_Store
+vendor/*.map

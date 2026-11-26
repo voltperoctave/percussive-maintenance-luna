@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Percussive Maintenance</title>
+  <style>
+    :root { color-scheme: dark; --paper: #f1dca8; --gold: #e8b923; --dim: #9b918f; --line: #3a3536; }
+    html, body { margin: 0; height: 100%; background: #120e0e; overflow: hidden;
+      font: 12px -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif; color: #ece4da; }
+    canvas { display: block; outline: none; }
+    #corner { position: fixed; right: 10px; bottom: 10px; display: flex; gap: 6px; }
+    #corner button { background: rgba(30,24,24,.85); color: var(--paper);
+      border: 1px solid #4a4344; border-radius: 14px; padding: 4px 11px; font: inherit; cursor: pointer; }
+    #scape-toggle.on { border-color: var(--gold); color: var(--gold); }
+    #panel { position: fixed; inset: 0; display: none; align-items: center; justify-content: center; background: #000a; }
+    #panel.open { display: flex; }
+    .card { width: 100%; max-width: 420px; max-height: 96%; overflow-y: auto; background: #241e1e; border: 1px solid var(--line);
+      border-radius: 12px; padding: 14px 16px; }
+    h2 { margin: 0 0 2px; font-size: 15px; color: var(--paper); letter-spacing: .08em; text-transform: uppercase; }
+    .sub { color: var(--dim); margin-bottom: 10px; line-height: 1.45; }
+    .row { display: grid; grid-template-columns: 110px 1fr; align-items: center; gap: 6px; margin: 7px 0; }
+    .row label { color: var(--dim); }
+    select, input[type=text] { background: #171212; color: #ece4da; border: 1px solid #4a4344; border-radius: 5px; padding: 3px 5px; font: inherit; min-width: 0; }
+    input[type=range] { width: 100%; accent-color: var(--gold); }
+    .lr { display: flex; justify-content: space-between; color: #6d6466; font-size: 10px; margin-top: -4px; }
+    .hint { color: #6d6466; font-size: 11px; line-height: 1.45; margin: 8px 0 0; }
+    .btns { display: flex; justify-content: space-between; gap: 6px; margin-top: 12px; }
+    button { background: #353031; color: #ece4da; border: 1px solid #4a4344; border-radius: 5px; padding: 4px 10px; font: inherit; cursor: pointer; }
+    button.primary { background: var(--gold); color: #1d1b1c; border-color: var(--gold); font-weight: 700; }
+    .switch { display: flex; align-items: center; gap: 6px; color: #ece4da; font-weight: 600; }
+    #luna-only[hidden] { display: none; }
+    #status { color: var(--gold); min-height: 14px; margin-top: 6px; }
+  </style>
+</head>
+<body>
+  <canvas id="game" tabindex="0"></canvas>
+  <div id="corner"><button id="scape-toggle"></button><button id="sound-btn" title="Soundscape settings (S)">Settings</button></div>
+
+  <div id="panel">
+    <div class="card">
+      <h2>Soundscape</h2>
+      <div class="sub">Where you stand, how you move and how you take the gear out play two instruments. No two games sound the same.</div>
+      <label class="switch"><input type="checkbox" id="sc-on"> Make sound as I play</label>
+      <div class="row"><label for="sc-out">Play through</label>
+        <select id="sc-out"><option value="preview">Preview synth in this window</option><option value="luna">LUNA instrument tracks</option></select></div>
+      <div id="luna-only">
+        <div class="row"><label for="sc-voice">Voice track</label><select id="sc-voice"></select></div>
+        <div class="row"><label for="sc-texture">Texture track</label><select id="sc-texture"></select></div>
+        <div class="hint">Voice: something that sustains (pad, strings, organ). It follows you across the screen, with pan (CC10), filter (CC74) and mod wheel (CC1). Texture: something bell-like, plucky or granular, for the hits, grains and swells.</div>
+      </div>
+      <div class="row"><label for="sc-key">Key</label><select id="sc-key"></select></div>
+      <div class="row"><label for="sc-scale">Scale</label><select id="sc-scale"></select></div>
+      <div class="row"><label for="sc-chaos">Chaos</label><div><input type="range" id="sc-chaos" min="0" max="100"><div class="lr"><span>in key, calm</span><span>strays, wild</span></div></div></div>
+      <div class="row"><label for="sc-density">Grain density</label><div><input type="range" id="sc-density" min="0" max="200"><div class="lr"><span>sparse</span><span>dense</span></div></div></div>
+      <div class="row"><label for="sc-seed">Seed</label><div style="display:flex;gap:6px;align-items:center">
+        <input type="text" id="sc-seed" style="width:110px"><label class="switch" style="font-weight:400;color:var(--dim)"><input type="checkbox" id="sc-new"> new each game</label></div></div>
+      <div class="hint">To capture it: arm the tracks, then press <b>R</b> in the game to record in LUNA (or use LUNA's record button and click back into the game). It comes in as MIDI with all the controller movement.</div>
+      <div id="status"></div>
+      <div class="btns"><button id="sc-panic" title="Every note off">Panic</button><button id="sc-close" class="primary">Done</button></div>
+    </div>
+  </div>
+
+  <script src="vendor/luna.global.js"></script>
+  <script src="version.js"></script>
+  <script src="game.js"></script>
+  <script src="sprites.js"></script>
+  <script src="soundscape.js"></script>
+  <script src="outputs.js"></script>
+  <script src="main.js"></script>
+  <script>document.getElementById('game').focus();</script>
+</body>
+</html>

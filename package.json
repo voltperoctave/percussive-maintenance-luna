@@ -1,0 +1,22 @@
+{
+  "name": "percussive_maintenance_luna",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Percussive Maintenance, a LUNA Add On built with @uaudio/luna-builder-sdk",
+  "scripts": {
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "serve": "ua-builder serve",
+    "install-addon": "ua-builder install",
+    "pack": "ua-builder pack",
+    "stamp": "node tools/version.mjs",
+    "release": "sh package.sh"
+  },
+  "devDependencies": {
+    "@uaudio/luna-builder-sdk": "file:../../Downloads/luna-builder-sdk-main",
+    "vite": "8.3.6",
+    "vitest": "5.1.0"
+  },
+  "license": "MIT"
+}

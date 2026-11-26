@@ -1,0 +1,24 @@
+{
+    "package_name": "Percussive Maintenance",
+    "id": "com.eventfieldaudio.percussivemaintenance.luna",
+    "title": "Percussive Maintenance",
+    "version": "1.0.0",
+    "manufacturer": "EventField Audio",
+    "description": "An arcade game for the studio: you're the assistant, the rack gear is invading, and all you have is an endless supply of dynamic mics.",
+    "categories": [
+        "Utility"
+    ],
+    "sdk_version": "3.1.2",
+    "min_luna_version": "3.1.1",
+    "engines": [
+        "luna"
+    ],
+    "html": "index.html",
+    "icon": "assets/sprites/avatar.png",
+    "target": "window",
+    "floating": true,
+    "show_with_session": false,
+    "unload_on_close": true,
+    "width": 600,
+    "height": 660
+}

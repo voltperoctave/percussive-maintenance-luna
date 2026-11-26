@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Percussive Maintenance {{LABEL}} Read Me</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; background: #120e0e; color: #ece4da; font: 15px/1.55 -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif; }
+  main { max-width: 680px; margin: 0 auto; padding: 36px 24px 48px; }
+  h1 { margin: 0; font-size: 36px; letter-spacing: .08em; color: #f1dca8; text-transform: uppercase; }
+  h1 span { color: #e8b923; }
+  .sub { color: #9b918f; margin: 6px 0 18px; letter-spacing: .12em; font-size: 12px; text-transform: uppercase; }
+  h2 { color: #fff; font-size: 19px; margin: 30px 0 8px; border-bottom: 1px solid #3a3536; padding-bottom: 6px; }
+  ul, ol { padding-left: 22px; } li { margin: 6px 0; }
+  kbd, .file { background: #2c2829; border: 1px solid #3a3536; border-radius: 4px; padding: 1px 6px; font: 13px ui-monospace, Menlo, monospace; }
+  footer { margin-top: 40px; color: #6d6466; font-size: 13px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Percussive <span>Maintenance</span></h1>
+  <div class="sub">EventField Audio &nbsp;/&nbsp; {{LABEL}} &nbsp;/&nbsp; for LUNA</div>
+
+  <p>You're the studio assistant. The rack gear has turned on you: tape machines, compressors, 500-series racks and tube preamps are marching down from the ceiling, and all you've got is an endless supply of dynamic mics. Every fourth wave, The Client turns up with notes.</p>
+
+  <h2>Install</h2>
+  <ol>
+    <li>Double-click <span class="file">Percussive Maintenance.lunaaddon</span>.</li>
+    <li>In LUNA choose <b>Add Ons &gt; Windows &gt; Percussive Maintenance</b>.</li>
+  </ol>
+
+  <h2>Play</h2>
+  <ul>
+    <li><kbd>&larr;</kbd> <kbd>&rarr;</kbd> (or <kbd>A</kbd> <kbd>D</kbd>) move, <kbd>Space</kbd> throws a mic, <kbd>P</kbd> pauses, <kbd>M</kbd> turns sound on or off (it starts off).</li>
+    <li>Tube preamps 40, racks 30, compressors 20, tape machines 10, The Client 500, plus a bonus for each wave.</li>
+    <li>Gobos soak up incoming fire until they're battered flat.</li>
+    <li>Catch power-ups: <b>coffee</b> (faster, two mics at once), <b>gaffer tape</b> (shield for three hits), <b>mic cable</b> (sweeps out a whole row), <b>talkback</b> (freezes everything for three seconds).</li>
+    <li>It pauses by itself when LUNA starts playing, and while the window is in the background. Space belongs to the game while its window is focused, so it won't start LUNA by accident.</li>
+  </ul>
+
+  <h2>Soundscape: play it as an instrument</h2>
+  <p>Your game is also a generative soundscape, on from the start. Press <kbd>N</kbd> or click <b>&#9835; On</b> in the corner to stop or start it, and <kbd>S</kbd> for its settings: where you stand, how you move and how you take the gear out play two instruments, so no two games sound the same.</p>
+  <ul>
+    <li>It plays through the session's first two <b>instrument tracks</b>: the first is the <b>Voice</b>, best with something that sustains (pad, strings, organ), the second the <b>Texture</b>, best with something bell-like, plucky or granular. Pick others in the settings, or choose the <b>Preview synth</b> to hear it in the window.</li>
+    <li><b>The voice follows you</b>: left is low and dark, right is high and bright, with pan, filter and mod wheel moving as you do. <b>Moving</b> makes a drizzle of grains. <b>Each kill</b> rings a note in the gear's register (tape machines low, tubes high), long shots ring longer, quick combos cascade. Getting hit bends the voice down; each cleared wave moves the harmony.</li>
+    <li>Choose the <b>key</b> and <b>scale</b>, set <b>Chaos</b> from calm and in key to wild, and the <b>grain density</b>. Keep a <b>seed</b> to repeat a run's choices.</li>
+    <li><b>To record it:</b> arm both tracks, then press <kbd>R</kbd> in the game to start and stop recording in LUNA. It comes in as MIDI clips with all the controller movement, ready to edit or re-voice. With the soundscape on, the game keeps running while LUNA plays.</li>
+    <li><b>Panic</b> in the settings switches every note off. Pausing and game over do too.</li>
+  </ul>
+
+  <h2>Feedback</h2>
+  <p>Bugs, ideas and high scores are welcome at <a href="https://github.com/voltperoctave/percussive-maintenance-luna/issues">github.com/voltperoctave/percussive-maintenance-luna</a>. If you record a soundscape you like, share it.</p>
+
+  <footer>Percussive Maintenance {{LABEL}} &middot; built {{DATE}} &middot; &copy; {{YEAR}} EventField Audio.</footer>
+</main>
+</body>
+</html>
